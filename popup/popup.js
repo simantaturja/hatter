@@ -92,6 +92,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     saveSoon();
   });
 
+  $("#copy-curl").addEventListener("click", copyCurl);
   $("#export").addEventListener("click", exportProfile);
   $("#import").addEventListener("click", () => $("#import-file").click());
   $("#import-file").addEventListener("change", importProfiles);
@@ -181,6 +182,35 @@ function makeSelect(options, selected) {
     select.append(opt);
   }
   return select;
+}
+
+function shellQuote(s) {
+  return `'${s.replace(/'/g, `'\\''`)}'`;
+}
+
+// Builds a curl for the current tab with the active profile's request headers.
+// set -> -H 'Name: value'; remove -> -H 'Name:' (curl's unset syntax).
+// Response headers are skipped — curl cannot set those.
+function buildCurl(url, headers) {
+  const parts = ["curl"];
+  for (const h of headers) {
+    if (!h.enabled || h.target !== "request" || !h.name.trim()) continue;
+    const header = h.op === "remove"
+      ? `${h.name.trim()}:`
+      : `${h.name.trim()}: ${h.value}`;
+    parts.push(`-H ${shellQuote(header)}`);
+  }
+  parts.push(shellQuote(url));
+  return parts.join(" ");
+}
+
+async function copyCurl() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const url = tab?.url && /^https?:/.test(tab.url) ? tab.url : "<URL>";
+  await navigator.clipboard.writeText(buildCurl(url, activeProfile().headers));
+  const btn = $("#copy-curl");
+  btn.textContent = "Copied!";
+  setTimeout(() => { btn.textContent = "Copy as curl"; }, 1500);
 }
 
 function exportProfile() {

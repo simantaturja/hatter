@@ -24,6 +24,9 @@ Updates: `git pull`, then click the reload icon on the extension card.
 - One **profile** is active at a time. Create/duplicate/delete via the buttons,
   rename via the name field.
 - Each header row: enable checkbox, Request/Response, Set/Remove, name, value.
+- **Copy as curl** builds a `curl` command for the current tab URL with the active
+  profile's enabled request headers (`remove` becomes curl's `-H 'Name:'` unset
+  syntax; response headers skipped) and copies it to the clipboard.
 - **URL filters**: one per line; the profile applies only to matching URLs.
   Empty = all URLs. Uses [declarativeNetRequest `urlFilter` syntax](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#filter-matching-charactersets):
   - `*://*.dev.dngroup.cloud/*` — wildcard match
