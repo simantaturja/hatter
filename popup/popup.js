@@ -124,6 +124,13 @@ function renderProfileSelect() {
 
 function renderHeaders(profile) {
   const container = $("#headers");
+  if (!profile.headers.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No headers yet. Add one to start hatting requests.";
+    container.replaceChildren(empty);
+    return;
+  }
   container.replaceChildren(...profile.headers.map((h, i) => headerRow(h, i, profile)));
 }
 

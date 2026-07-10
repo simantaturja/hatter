@@ -1,60 +1,225 @@
+/* Hatter popup — palette drawn from the icon: indigo hat, amber band.
+   System fonts only: the extension makes zero network calls, webfonts included. */
+
+:root {
+  --indigo: #4F46E5;
+  --indigo-deep: #3D35C7;
+  --amber: #F59E0B;
+  --ink: #1D1D33;
+  --mute: #6E6E87;
+  --paper: #FAFAFC;
+  --surface: #FFFFFF;
+  --line: #E3E3EF;
+  --danger: #D93025;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --indigo: #5B52EE;
+    --indigo-deep: #6E66F2;
+    --ink: #ECECF4;
+    --mute: #9C9BB5;
+    --paper: #1C1B2E;
+    --surface: #26253C;
+    --line: #3A3956;
+  }
+}
+
 * { box-sizing: border-box; margin: 0; }
 
 body {
   width: 620px;
-  font: 13px/1.4 system-ui, sans-serif;
-  color: #202124;
-  background: #fff;
-  padding: 12px;
+  font: 13px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
 }
 
-header {
+/* ── Hat band: indigo crown, amber stripe ─────────────────────────── */
+
+.hat-band {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  padding: 12px 16px;
+  background: var(--indigo);
+  color: #fff;
+  border-bottom: 3px solid var(--amber);
 }
 
-h1 { font-size: 15px; }
-h2 { font-size: 12px; text-transform: uppercase; color: #5f6368; margin: 12px 0 6px; }
-.hint { font-weight: normal; text-transform: none; color: #9aa0a6; }
+.brand { display: flex; align-items: center; gap: 8px; }
 
-.switch { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ── Toggle switch ────────────────────────────────────────────────── */
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.switch input { position: absolute; opacity: 0; }
+
+.switch .track {
+  width: 34px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.28);
+  position: relative;
+  transition: background 120ms ease;
+}
+
+.switch .track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 120ms ease;
+}
+
+.switch input:checked + .track { background: var(--amber); }
+.switch input:checked + .track::after { transform: translateX(16px); }
+.switch input:focus-visible + .track { outline: 2px solid #fff; outline-offset: 2px; }
+
+.switch-label { font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+
+/* ── Layout ───────────────────────────────────────────────────────── */
+
+main { padding: 12px 16px 4px; }
+
+section { margin-bottom: 14px; }
+
+h2 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--mute);
+  opacity: 0.85;
+}
+
+/* ── Controls ─────────────────────────────────────────────────────── */
+
+select, input, textarea, button {
+  font: inherit;
+  color: inherit;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: none;
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--indigo) 30%, transparent);
+}
+
+button { cursor: pointer; transition: background 120ms ease, border-color 120ms ease; }
+button:hover { border-color: var(--indigo); }
+button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 1px; }
+
+button.primary {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+  font-weight: 600;
+}
+button.primary:hover { background: var(--indigo-deep); border-color: var(--indigo-deep); }
+
+button.wide { width: 100%; margin-top: 6px; color: var(--mute); border-style: dashed; }
+button.wide:hover { color: var(--indigo); }
+
+.icon-btn { width: 30px; padding: 5px 0; text-align: center; }
 
 .profile-bar { display: flex; gap: 6px; margin-bottom: 6px; }
 .profile-bar select { flex: 1; }
 
-select, input, textarea, button {
-  font: inherit;
-  padding: 4px 6px;
-  border: 1px solid #dadce0;
-  border-radius: 4px;
-  background: #fff;
+#profile-name { width: 100%; margin-bottom: 14px; }
+
+#filters {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 12px;
 }
 
-button { cursor: pointer; }
-button:hover { background: #f1f3f4; }
-button.wide { width: 100%; margin-top: 6px; }
-
-#profile-name { width: 100%; }
-#filters { width: 100%; resize: vertical; font-family: ui-monospace, monospace; }
+/* ── Header rows: HTTP tokens set in mono ─────────────────────────── */
 
 .header-row {
   display: grid;
-  grid-template-columns: 20px 90px 80px 1fr 1fr 26px;
+  grid-template-columns: 20px 96px 84px 1fr 1.2fr 28px;
   gap: 6px;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
-.header-row input[type="checkbox"] { justify-self: center; }
-.header-row .remove { color: #d93025; border: none; background: none; font-size: 14px; }
-.header-row input:disabled { background: #f1f3f4; color: #9aa0a6; }
+
+.header-row input[type="checkbox"] {
+  justify-self: center;
+  accent-color: var(--indigo);
+  width: 14px;
+  height: 14px;
+  padding: 0;
+}
+
+.header-row input:not([type="checkbox"]) {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.header-row input:disabled {
+  background: var(--paper);
+  color: var(--mute);
+  border-style: dashed;
+}
+
+.header-row .remove {
+  color: var(--mute);
+  border: none;
+  background: none;
+  font-size: 13px;
+  padding: 4px;
+}
+.header-row .remove:hover { color: var(--danger); }
+
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  text-align: center;
+  color: var(--mute);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────── */
 
 footer {
   display: flex;
-  gap: 6px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid #dadce0;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
 }
 footer button { flex: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

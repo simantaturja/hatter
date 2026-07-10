@@ -5,38 +5,47 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header>
-    <h1>Hatter</h1>
+  <header class="hat-band">
+    <div class="brand">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M5 2h6v7H5z"/>
+        <rect x="2" y="9" width="12" height="2.5" rx="1.25"/>
+        <rect x="5" y="6" width="6" height="2.5" fill="#F59E0B"/>
+      </svg>
+      <h1>Hatter</h1>
+    </div>
     <label class="switch">
       <input type="checkbox" id="enabled">
-      <span>Enabled</span>
+      <span class="track" aria-hidden="true"></span>
+      <span class="switch-label">Enabled</span>
     </label>
   </header>
 
-  <section class="profile-bar">
-    <select id="profile-select"></select>
-    <button id="add-profile" title="New profile">＋</button>
-    <button id="duplicate-profile" title="Duplicate profile">⧉</button>
-    <button id="delete-profile" title="Delete profile">✕</button>
-  </section>
+  <main>
+    <section class="profile-bar">
+      <select id="profile-select"></select>
+      <button id="add-profile" class="icon-btn" title="New profile">＋</button>
+      <button id="duplicate-profile" class="icon-btn" title="Duplicate profile">⧉</button>
+      <button id="delete-profile" class="icon-btn" title="Delete profile">✕</button>
+    </section>
 
-  <section>
     <input id="profile-name" placeholder="Profile name">
-  </section>
 
-  <section>
-    <h2>Headers</h2>
-    <div id="headers"></div>
-    <button id="add-header" class="wide">+ Add header</button>
-  </section>
+    <section>
+      <h2>Headers</h2>
+      <div id="headers"></div>
+      <button id="add-header" class="wide">+ Add header</button>
+    </section>
 
-  <section>
-    <h2>URL filters <span class="hint">one per line, empty = all URLs</span></h2>
-    <textarea id="filters" rows="3" placeholder="*://*.dev.dngroup.cloud/*&#10;||localhost"></textarea>
-  </section>
+    <section>
+      <h2>URL filters <span class="hint">one per line, empty = all URLs</span></h2>
+      <textarea id="filters" rows="3" spellcheck="false"
+        placeholder="*://*.dev.dngroup.cloud/*&#10;||localhost"></textarea>
+    </section>
+  </main>
 
   <footer>
-    <button id="copy-curl">Copy as curl</button>
+    <button id="copy-curl" class="primary">Copy as curl</button>
     <button id="export">Export profile</button>
     <button id="import">Import profile(s)</button>
     <input type="file" id="import-file" accept=".json,application/json" hidden>
