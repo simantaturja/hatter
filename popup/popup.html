@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Hatter</h1>
+    <label class="switch">
+      <input type="checkbox" id="enabled">
+      <span>Enabled</span>
+    </label>
+  </header>
+
+  <section class="profile-bar">
+    <select id="profile-select"></select>
+    <button id="add-profile" title="New profile">＋</button>
+    <button id="duplicate-profile" title="Duplicate profile">⧉</button>
+    <button id="delete-profile" title="Delete profile">✕</button>
+  </section>
+
+  <section>
+    <input id="profile-name" placeholder="Profile name">
+  </section>
+
+  <section>
+    <h2>Headers</h2>
+    <div id="headers"></div>
+    <button id="add-header" class="wide">+ Add header</button>
+  </section>
+
+  <section>
+    <h2>URL filters <span class="hint">one per line, empty = all URLs</span></h2>
+    <textarea id="filters" rows="3" placeholder="*://*.dev.dngroup.cloud/*&#10;||localhost"></textarea>
+  </section>
+
+  <footer>
+    <button id="export">Export profile</button>
+    <button id="import">Import profile(s)</button>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  width: 620px;
+  font: 13px/1.4 system-ui, sans-serif;
+  color: #202124;
+  background: #fff;
+  padding: 12px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+h1 { font-size: 15px; }
+h2 { font-size: 12px; text-transform: uppercase; color: #5f6368; margin: 12px 0 6px; }
+.hint { font-weight: normal; text-transform: none; color: #9aa0a6; }
+
+.switch { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+.profile-bar { display: flex; gap: 6px; margin-bottom: 6px; }
+.profile-bar select { flex: 1; }
+
+select, input, textarea, button {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: #fff;
+}
+
+button { cursor: pointer; }
+button:hover { background: #f1f3f4; }
+button.wide { width: 100%; margin-top: 6px; }
+
+#profile-name { width: 100%; }
+#filters { width: 100%; resize: vertical; font-family: ui-monospace, monospace; }
+
+.header-row {
+  display: grid;
+  grid-template-columns: 20px 90px 80px 1fr 1fr 26px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.header-row input[type="checkbox"] { justify-self: center; }
+.header-row .remove { color: #d93025; border: none; background: none; font-size: 14px; }
+.header-row input:disabled { background: #f1f3f4; color: #9aa0a6; }
+
+footer {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dadce0;
+}
+footer button { flex: 1; }

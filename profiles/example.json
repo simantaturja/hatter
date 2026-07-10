@@ -1,0 +1,20 @@
+{
+  "name": "Example — DN dev",
+  "urlFilters": ["*://*.dev.dngroup.cloud/*"],
+  "headers": [
+    {
+      "enabled": true,
+      "target": "request",
+      "op": "set",
+      "name": "X-Debug",
+      "value": "1"
+    },
+    {
+      "enabled": false,
+      "target": "response",
+      "op": "remove",
+      "name": "content-security-policy",
+      "value": ""
+    }
+  ]
+}
