@@ -29,7 +29,7 @@ Updates: `git pull`, then click the reload icon on the extension card.
   syntax; response headers skipped) and copies it to the clipboard.
 - **URL filters**: one per line; the profile applies only to matching URLs.
   Empty = all URLs. Uses [declarativeNetRequest `urlFilter` syntax](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#filter-matching-charactersets):
-  - `*://*.dev.dngroup.cloud/*` — wildcard match
+  - `*://*.abc.com/*` — wildcard match
   - `||example.com` — domain and subdomains
   - `|http://localhost` — prefix match
 
